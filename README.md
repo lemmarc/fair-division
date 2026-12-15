@@ -1,5 +1,8 @@
 # Randomized fair division of indivisible goods
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25255593.svg)](https://doi.org/10.5281/zenodo.25255593)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25256302.svg)](https://doi.org/10.5281/zenodo.25256302)
+
 **Lemmarc · Repository version 1.0.1**
 
 [Paper I](PAPER-I/manuscript/manuscript.pdf) · [Paper II](PAPER-II/manuscript/manuscript.pdf) · [Theorem map](THEOREMS.md)
