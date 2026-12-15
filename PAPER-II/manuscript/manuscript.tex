@@ -1,0 +1,725 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Zero entries and empty bundles in fair lotteries with one surplus good},pdfauthor={Lemmarc},pdfsubject={Fair division of indivisible goods}}
+\newcommand{\Prob}{\mathbb P}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<-9>cmsy8<9->cmsy10}{}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EF}{\mathrm{EF1}}
+\newcommand{\PO}{\mathrm{PO}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title{Zero entries and empty bundles in fair lotteries\\with one surplus good}
+\author{Lemmarc}
+\date{Version 1.0.0 --- December 15, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A matching can give every agent a good of positive value even when almost every draw of any fair lottery must leave two agents empty-handed. We study ex-ante envy-freeness with envy-freeness up to one good and integral Pareto optimality in every outcome. Suppose $n$ agents divide at most $n+1$ goods and each nonnegative additive valuation has at most two zero entries. At every positive row scaling there is an outcome meeting both realized requirements that can also be made envy-free by subsidies. This yields a fair lottery. Allowing three zeros can defeat the subsidy condition for every $n\ge4$. With at most two valuation types and at most $n+1$ goods, a fair lottery exists without any zero restriction. In a two-population model we determine the minimum expected cost of empty bundles for every nondecreasing cost function. With one surplus good and at most three zeros per row, the probability of exactly two empty bundles can be forced arbitrarily close to one as the population grows.
+\end{abstract}
+
+\section{Introduction}
+For $n\ge4$, suppose that $n-2$ goods are worth one to everyone. The same two agents value each of three further goods at a small positive amount. Everyone else values them at zero. A planner can give everyone something they value. Yet the two agents with additional interests would envy their peers if they rarely received a unit good. When both receive one, at least two of their peers must go without a unit good. Efficiency prevents these peers from receiving any of the three small goods either.
+
+This example raises two questions. When does a matching lead to a fair and efficient lottery? Once such lotteries exist, how often must they leave agents empty-handed? The link is the set of goods left over by a maximum-weight matching. An unmatched agent values each of these goods at zero. With at most two zeros per row, a reassignment along a single path controls the leftover pair. With three zeros, the same agents can be indifferent to the entire remainder and still compete for every other good.
+
+\paragraph{Related work.}
+Freeman, Shah and Vaish \cite[p.~25]{FSV} asked whether Pareto optimality can accompany envy-freeness in expectation and envy-freeness up to one good (EF1) in every draw. Aziz, Freeman, Shah and Vaish \cite[Theorem~2]{AFSV} obtain the two fairness guarantees. Aziz \cite[Theorem~4]{Az} obtains all three for two additive agents.
+
+One approach seeks an allocation whose envy can be eliminated by monetary subsidies. The reductions of Panchapakesan and Vaish \cite[Theorem~3.1]{PV} and Aziz, Lu, Mackenzie and Suzuki \cite[Theorem~3.5]{ALMS} convert such allocations at all positive changes of utility units into a lottery without payments. Aziz et al.\ also give a strictly positive three-agent, five-good example where this deterministic approach fails although a fair lottery exists \cite[Theorem~5.1 and Appendix~D]{ALMS}.
+
+Kawase and Mahara \cite[Theorem~4]{KM} obtain EF1 and fractional Pareto optimality under equal quotas for two agent types. Cookson, Shah and Verma \cite[Theorem~1]{CSV} establish balanced existence for general additive valuations. Their efficiency tests restrict competitors to balanced allocations. We compare with every integral reallocation and require expected envy-freeness. Two types may have many distinct item values. Conversely, the common pair of value levels in Bu et al.\ \cite[Theorem~5.1]{Bu} allows many types and yields ex-ante envy-freeness with fractional Pareto optimality and envy-freeness up to any positively valued good (EFX).
+
+The obstruction below rules out subsidies for every EF1 and Pareto-optimal outcome at a particular scale. The lower bound on empty bundles concerns \emph{every} fair lottery on a different family of instances. Both families admit fair lotteries.
+
+\subsection{Model}
+Let $N$ be a set of $n\ge2$ agents and $G$ a set of $m$ goods. Each $v_i:G\to\R_{\ge0}$ is extended by addition to all subsets. Write $v_i(g)$ for the value of a singleton. An allocation $A$ partitions all goods into labeled bundles $A_i$, possibly empty. Put
+\[
+ d_{ij}(A)=v_i(A_i)-v_i(A_j).
+\]
+An allocation satisfies $\EF$ if each negative difference can be made nonnegative by removing one item from $A_j$. It is integrally Pareto optimal ($\PO$) if no complete integral allocation weakly increases all own utilities and strictly increases at least one. Competitors need meet no fairness condition. Write $\F$ for the allocations with both properties. A lottery on $\F$ is \emph{fair} if $\E d_{ij}\ge0$ for all $i,j$.
+
+An allocation is \emph{envy-freeable} if some nonnegative payments $p_i$ satisfy $d_{ij}(A)\ge p_j-p_i$ for all $i,j$. Write $\D$ for the existence of an envy-freeable member of $\F$. The lottery itself uses no payments. We call the sum of own utilities welfare.
+
+\begin{theorem}\label{th:main}
+Let $m\le n+1$. Suppose no $n-m+2$ agents all value the same three distinct goods at zero. Then $\D$ holds, and a fair lottery exists. In particular, for all $m\le n+1$ it suffices that each agent value at most two goods at zero.
+
+For each $n\ge4$ and $m=n+1$, allowing up to three zeros per agent can make $\D$ false, even when there is an injection $f:N\to G$ with $v_i(f(i))>0$ for all $i$. Our examples admit fair lotteries with two equiprobable outcomes.
+\end{theorem}
+
+Here and below the zero count is per agent, and the positions of the zeros can differ across agents. A positive matching covers everyone if it assigns each agent a distinct good of positive own value. This feasibility condition alone does not ensure a positive injection of maximum weight. With rows
+\[
+ (10,1,1,1),\qquad (1,10,1,1),\qquad (1,1,0,0)
+\]
+the maximum weight is 20 and the best all-positive weight is 12. Theorem~\ref{th:main} covers this profile and all independent positive rescalings of its rows. It also includes profiles without a positive injection. For example, all agents may value only the same $n-1$ goods positively, assigning zero to the other two when $m=n+1$.
+
+
+\paragraph{Beyond the deterministic bound.}
+Theorem~\ref{types} gives a second route to existence when agents fall into two valuation types. We then optimize the number of empty bundles by tracking which common goods go to one population (Theorem~\ref{laws} and Corollary~\ref{cost}). Theorem~\ref{sharp} gives sharp bounds at fixed population sizes. Corollary~\ref{three} recovers the phenomenon in the opening example. Finally, Theorem~\ref{thm:group} shows how to randomize access to the most valuable goods even when all rows differ.
+
+\section{Payments and weighted comparisons}
+We recall the permutation characterization of Halpern and Shah \cite[Theorem~1]{HS} and the payment argument to specify exactly where rescaling enters. A permutation $\sigma$ gives agent $i$ the old bundle $A_{\sigma(i)}$. A welfare-increasing permutation excludes payments by summation. Conversely, if none exists, every directed cycle has nonpositive total edge weight for weights $-d_{ij}$. Let $p_i$ be the largest path weight starting at $i$, allowing the empty path. Deleting a repeated cycle cannot lower weight. Hence the maxima are finite, and prepending an edge gives the desired inequalities.
+
+
+We give a common separation argument for two uses. In the matching construction the alternatives are single allocations. Later we must preserve a prescribed distribution of recipients, so each alternative is itself a lottery.
+
+A nonnegative array
+$f=(f_{ij})$ on ordered pairs of distinct agents is \emph{balanced}
+if the incoming and outgoing sums agree at each agent. Set $f_{ii}=0$.
+We use the following form of the separation argument of Aziz, Lu,
+Mackenzie and Suzuki \cite[Theorems~3.1 and~3.4, Lemma~3.3]{ALMS}, applied directly to the expected margin vector of each alternative.
+
+\begin{lemma}\label{lem:menu}
+Let $\mathcal L$ be a finite nonempty family of lotteries on $\F$.
+Some mixture of its members is envy-free in expectation if and only
+if, for every positive row scaling $c$ and every balanced $f$, some
+$L\in\mathcal L$ satisfies
+\[
+  \sum_{i,j} f_{ij}c_i\,\E_L[d_{ij}(A)]\ge 0.
+\]
+\end{lemma}
+\begin{proof}
+Necessity follows by averaging. For sufficiency suppose the convex hull
+of the expected margin vectors misses the nonnegative orthant.
+Strict separation gives a nonnegative array $\lambda$ on distinct
+pairs with strictly negative score at every member of $\mathcal L$.
+Indeed a linear functional bounded below on the orthant has
+nonnegative coefficients and infimum zero there. By finiteness we may
+increase the coefficients slightly to make them all positive. Put
+$\lambda_{ii}=0$, $r_i=\sum_j\lambda_{ij}$ and
+$P_{ij}=\lambda_{ij}/r_i$. The stochastic matrix $P$ has a stationary
+probability $\pi$, obtained by taking a subsequential limit of
+averages of successive iterates of a probability vector. Every coordinate
+is positive by stationarity and positivity off the diagonal. Now
+$f_{ij}=\pi_i P_{ij}$ is balanced and $c_i=r_i/\pi_i$ gives
+$f_{ij}c_i=\lambda_{ij}$. The assumed inequality is impossible at
+these choices.
+\end{proof}
+
+\begin{lemma}[Payment bridge {\cite[Theorem~3.5]{ALMS}}]\label{lem:bridge}
+If $\D$ holds at every positive row scaling of a profile, the profile has a fair lottery on at most $n(n-1)$ allocations.
+\end{lemma}
+\begin{proof}
+Positive row scaling preserves all within-row comparisons, hence $\F$. Use the point masses on this nonempty family in Lemma~\ref{lem:menu}. For every scale vector $c$ take a witness to $\D$ and its payments. For every balanced $f$,
+\[
+ \sum_{i,j}f_{ij}c_i d_{ij}(A)\ge\sum_{i,j}f_{ij}(p_j-p_i)=0.
+\]
+Thus a fair lottery exists. For the size bound, take the convex hull of the ordered margin vectors of allocations in $\F$ and put $d=n(n-1)$. If the hull has dimension below $d$, apply Carath\'eodory's theorem there. Otherwise move a feasible point in the all-ones direction to the last point still in the hull. This point is feasible and lies on a proper supporting face, where the same bound applies.
+\end{proof}
+
+This is the support bound of \cite[Theorem~3.4 and Lemma~A.1]{ALMS}. A single favorable scaling yields the deterministic conclusion only at that scale. The general alternative requires, for each nonnegative test $\lambda$, some $A\in\F$ with $\sum_{i\ne j}\lambda_{ij}d_{ij}(A)\ge0$. This response may depend on the test \cite[Theorems 3.1 and 3.4]{ALMS}.
+
+\section{A matching with at most two unused goods}
+We use partial matchings on positive edges. Call the matched goods \emph{primary goods}, and let $W$ be the maximum sum of matched values. Zero edges can always be deleted without changing weight. Thus an assignment on a specified subset of the goods to distinct agents has weight at most $W$, even if it uses zero edges. At an optimum, unmatched agents value every unused good at zero, and no matched agent prefers an unused good to her assignment.
+
+For $m=n+1$, if a maximum-weight matching covers every agent on positive edges, the two rounds below are a special case of Brustle et al.\ \cite[Algorithm~1 and Lemmas~3.1--3.2]{BDNSV}. After padding with zero goods, the second matching gives the last real good to a highest valuer. These rounds give EF1 and envy-freeability. A common rescaling enforces any positive upper bound on item values. The tie rule and replacement path below address improvements that can split bundles.
+
+\begin{lemma}\label{lem:one}
+If an optimum leaves at most one good unused, then $\D$ holds.
+\end{lemma}
+\begin{proof}
+If all goods are matched, every positive recipient must stay positive in any improvement. Counting forces an injection, also when $m=0$. This proves $\PO$, and the matching gives $\EF$ and maximum welfare under bundle permutations.
+
+Otherwise fix the vector of singleton utilities of an optimum with $m-1$ positive coordinates (zero for unmatched agents). Among matchings attaining that vector choose one maximizing $M=\max_i v_i(g)$ for the free good $g$. Attach $g$ at a maximum valuer. In comparisons with a double, removing the original item leaves only $g$, worth at most the observer's own utility. This proves $\EF$. All bundle permutations have welfare at most $W+M$ by deleting $g$, and this bound is attained.
+
+If $M=0$, the free item is universally worthless. Ignoring it reduces the efficiency claim to the preceding count on $m-1$ items. Now let $M>0$. The recipient of $g$ was already matched, by maximality. A strict improvement cannot be an injection, since its welfare would exceed $W+M$ and hence $W$. Thus the same $m-1$ agents must stay positive, one with a double and the others with singletons. Starting with $g$ free in the matching, if the free item is a singleton in the improvement, assign it to its proposed owner and free her old item. Every replacement weakly improves the matched value, hence ties by optimality. Each switch places one more matched edge in its owner's proposed bundle and leaves all earlier such edges fixed. Thus we end at a free item $h$ of the proposed double. The matched vector has stayed fixed, so $\max_i v_i(h)\le M$. Deleting $h$ now bounds proposed welfare by $W+M$, a contradiction.
+\end{proof}
+
+
+\subsection{Reassigning the unused pair}
+\begin{theorem}\label{th:pair}
+Suppose a maximum-weight matching leaves two goods unused and at least one agent unmatched. If each matched good has a positive valuer among the unmatched agents, then $\D$ holds. Different goods may use different valuers.
+\end{theorem}
+\begin{proof}
+Write $I$ for the matched agents, $Z=N\setminus I$, $P$ for the matched goods and $Q=\{x,y\}$ for the unused pair. Agent $i\in I$ holds $h_i$ worth $w_i$, and $w_z=0$ on $Z$.
+
+Suppose first that $v_i(Q)<w_i$ for every $i\in I$. Give each unused good to any highest valuer. Deleting a rival's primary good if present leaves at most the value of $Q$ to any observer, and unmatched observers value $Q$ at zero. The welfare bound
+\[
+ W+\max_i v_i(x)+\max_i v_i(y)
+\]
+holds under every bundle permutation and is attained. Every weak improvement must give each member of $I$ a primary good. These exhaust $P$, so the same bound excludes a strict improvement. This case includes $I=\emptyset$.
+
+Otherwise assign the $|I|+1$ bundles consisting of the singletons of $P$ and the pair $Q$ to distinct agents to maximize welfare. Call this allocation $B$. Its welfare exceeds $W$, since some $i\in I$ accepts $Q$ in place of $h_i$ and some $z\in Z$ strictly gains from $h_i$. The holder $k$ of $Q$ therefore values both items positively, since dropping a zero item would leave an injection of weight above $W$. In particular $k\in I$.
+
+\smallskip
+\noindent\emph{Normalizing the reassignment.}
+Draw an arrow from each $i\in I$ to the holder in $B$ of $h_i$. Every vertex has indegree at most one, and $k$ has indegree zero. Following arrows from $k$ gives a simple path ending in $Z$. Off this path the old and new assignments involve only off-path agents and goods. Indeed every path primary is already assigned within the path, and every path agent has her bundle there. Restore all off-path primaries to their original owners. Their total value cannot fall by optimality of the first matching, and cannot rise by optimality of $B$. Hence the restored allocation is still a bundle optimum.
+
+Read the path in reverse as $z=i_0,i_1,\ldots,i_s=k$. For $j<s$ agent $i_j$ holds $h_{i_{j+1}}$. Exactly one member $z$ of $Z$ now receives a bundle. For $i=i_j$ with $j<s$, write $g=h_{i_{j+1}}$ and
+\[
+ G_j=\sum_{r=0}^{j-1}\bigl(v_{i_r}(B_{i_r})-w_{i_r}\bigr).
+\]
+Implement the prefix before $i$ in the original matching and give $i$ an item $t\in Q$. The prefix uses exactly $h_{i_1},\ldots,h_{i_j}$, so this gives a matching apart from possible zero edges. Hence
+\begin{equation}\label{eq:upper}
+ G_j+v_i(t)-w_i\le0.
+\end{equation}
+Conversely, remove $g$ from $i$ in $B$, restore $i_1,\ldots,i_j$ to their original items, and give $g$ to any $z'\in Z$. Indeed $z$ is now free, and all other members of $Z$ were empty. Bundle optimality gives
+\begin{equation}\label{eq:lower}
+ G_j+v_i(g)-w_i\ge\max_{z'\in Z}v_{z'}(g)>0.
+\end{equation}
+Equations \eqref{eq:upper} and \eqref{eq:lower} include $j=0$ with empty prefix. Subtracting shows that every singleton holder on the path strictly prefers her item to each member of $Q$. The same strict preference holds for each off-path singleton, since replacing a primary there by a weakly preferred unused item would release the primary to a positive valuer in $Z$ and increase $W$.
+
+\smallskip
+\noindent\emph{Completing the proof.}
+Every singleton holder can delete either member of the pair for $\EF$, and every empty observer values the pair at zero. Optimal bundle assignment gives envy-freeability. In a weak improvement all $|I|+1$ positive recipients must stay positive. At least one must lack a primary good. Neither item of $Q$ alone suffices for that agent, so the entire pair stays together. All remaining positive recipients need one primary each, exhausting the supply. This is an assignment of the same bundles and cannot increase welfare.
+\end{proof}
+
+\begin{proof}[Proof of the positive part of Theorem~\ref{th:main}]
+Fix any positive row scaling. The zero pattern is unchanged. Take a maximum-weight matching. With at most one unused good apply Lemma~\ref{lem:one}. Otherwise at least $n-m+2$ agents are unmatched and value all unused goods at zero. The excluded rectangle forces exactly two unused goods and guarantees a positive valuer among these unmatched agents for every matched good. Apply Theorem~\ref{th:pair} and then Lemma~\ref{lem:bridge}.
+\end{proof}
+
+\section{Sharpness for every population of at least four}\label{sec:sharp}
+
+\begin{proof}[Proof of sharpness in Theorem~\ref{th:main}]
+Number the first four agents from zero. The first three rows below are
+twice the corresponding rows in the example of Aziz, Lu, Mackenzie and Suzuki
+\cite[Theorem~5.1 and Appendix~D, (D.1)]{ALMS}. Their coin in (D.4) concerns three agents. The fourth row and the
+two-outcome lottery below were found by finite search. We give a direct proof.
+\[
+\begin{array}{c|rrrrr}
+ &a&b&c&d&e\\ \hline
+0&76&40&2&40&40\\
+1&38&14&24&24&14\\
+2&10&6&10&8&6\\
+3&1&0&1&0&0
+\end{array}
+\]
+The distinct choices $b,c,d,a$ give a positive matching. We write
+$be$ for the bundle $\{b,e\}$, and similarly for other bundles.
+
+\paragraph{The four-agent obstruction.}
+Suppose an allocation witnesses $\D$. No swap of two bundles can
+raise total welfare, by summing the two subsidy inequalities.
+By $\PO$, agent~3 holds only a subset of $ac$. If she has both
+goods, agent~1 gains at least $62-52=10$ by swapping with her, at
+a cost of two. If she holds a singleton $g$, every $i\in\{0,1,2\}$ must attain at least $v_i(g)$. Indeed, a
+strict shortfall is at least two by parity, whereas agent~3 loses at
+most one in a swap. For $a$ the three agents need at least $2+2+1$
+of the remaining four goods. For $c$ their respective targets are
+$2,24,10$. Consider the holder of $a$.
+\begin{itemize}
+\item If it is agent~0, agent~2 needs two goods and agent~1
+needs $d$ as her singleton. Swapping $a$ and $be$ between
+agents~0 and~2 raises welfare by $4-2=2$.
+\item If it is agent~1, agent~2 again needs two goods.
+Agent~0 gains 40 by swapping her singleton for that pair, worth
+at most 14 to agent~2.
+\item If it is agent~2, agent~0 needs at least two goods,
+since otherwise swapping with agent~2 gains at least 36 at a cost
+of at most 30. Thus agent~1 has $d$ and agent~2 has $a$ alone.
+Their swap raises welfare by $14-2=12$.
+\end{itemize}
+
+If agent~3 is empty, the three remaining agents would witness
+the deterministic property on the original three rows, contrary to
+\cite[Theorem~5.1]{ALMS}. We include the short case analysis.
+All three must be nonempty by positivity and $\EF$. A triple
+held by agent~0 or~1 leaves agent~2 with at most 10, but any
+two goods are worth at least 12 to her. A triple at agent~2
+requires agents~0 and~1 each to hold $a$, since any two goods
+are worth at least 42 and 28 to them respectively. Hence there are
+two pairs and one singleton.
+
+Write $\delta_{ij}=v_i-v_j$. The swap tests require
+$\delta_{ij}(A_i)\ge \delta_{ij}(A_j)$. The relevant differences are
+\[
+\begin{array}{c|rrrrr}
+ &a&b&c&d&e\\ \hline
+\delta_{01}&38&26&-22&16&26\\
+\delta_{02}&66&34&-8&32&34\\
+\delta_{12}&28&8&14&16&8
+\end{array}
+\]
+Goods $b,e$ are interchangeable. We split by the singleton holder.
+
+\emph{Agent~2.}
+With $b$ or $e$, two of the three more valuable goods $a,c,d$
+occur together, violating $\EF$. With $a$ she can trade it for
+$c$ without loss, strictly benefiting its owner. With $d$, $\EF$
+separates $a,c$ and the $\delta_{01}$ test puts $a$ at~0 and $c$
+at~1. Trading $d$ for $c$ benefits agent~2 without loss to~1.
+With $c$, the $\delta_{01}$ test again puts $a$ at~0, since even $\delta_{01}(ad)=54>52=\delta_{01}(be)$. Giving $bde$ to~0
+and $a$ to~1 raises the former's utility from 116 to 120 and
+gives the latter 38, at least her old value.
+
+\emph{Agent~1.}
+Every pair has $\delta_{12}\ge16$, so the singleton is $a$ or $d$.
+With $d$, the $\delta_{12}$ test forces $be$ at~2, but
+$\delta_{02}(ac)=58<68=\delta_{02}(be)$. With $a$, the $\delta_{02}$ test
+puts $c$ at~2, since a pair containing $c$ has difference at
+most 26 against at least 66 on the complementary pair.
+The $\delta_{12}$ test forbids $cd$ at~2, as $30>28$.
+Thus agent~2 can exchange her $b$ or $e$ for $d$ at~0,
+strictly improving without loss to~0.
+
+\emph{Agent~0.}
+If she lacks $a$, agent~2 needs $c$ by the $\delta_{02}$ test,
+since any pair without $c$ has difference at least 66 against at most 34.
+Even $ac$ has difference 58, so agent~1 holds $a$ with a
+non-$c$ item, violating the $\delta_{01}$ test. If agent~0 has $a$,
+agent~1 needs $c$ by the $\delta_{01}$ test, since any other
+available pair gives at least 42. The $\delta_{02}$ test then forces
+$d$ at~2, since $be$ gives 68. But $\delta_{12}$ on the remaining pair is $22<24$, the latter value being attained at~2. This exhausts the cases.
+
+\paragraph{A compatible lottery.}
+Take the following allocations with equal probability, in agent order.
+\[
+ (ab,d,ce,\emptyset),\qquad (b,ae,d,c).
+\]
+For $\EF$ delete $a$ from the pair containing it and $c$ from
+$ce$ when present. In the first outcome a weak improvement must
+give at least two goods to each of~0 and~2 and one to~1.
+To reach 116 with two goods, agent~0 needs $a$ and one of $b,d,e$.
+Agent~1 then needs $c$ or $d$ for 24. This leaves at most 16 for
+agent~2 and no strict gain. In the second outcome all must remain
+positive and agent~1 needs two goods to reach 52. They must include
+$a$ since $cd$ gives only 48. This forces $c$ at~3 and then $d$
+at~2 to reach eight. Splitting $b,e$ between~0 and~1 leaves all
+utilities unchanged. Thus both outcomes satisfy $\PO$.
+Twice the matrix of expected own-minus-rival margins is
+\[
+\begin{pmatrix}
+0&0&74&154\\
+10&0&14&52\\
+2&0&0&14\\
+0&0&0&0
+\end{pmatrix}.
+\]
+
+\paragraph{Larger populations.}
+Add $q=n-4$ agents and $q$ new goods. Old agents value each new
+good at $1/4$. New agents value each new good at $1000n$, each
+of $a,c$ at one and the other three at zero. All rows have at most
+three zeros. Extend the positive matching by giving one new good
+to each new agent.
+
+If an old agent holds any new good in a witness to $\D$,
+some new agent lacks one. Swapping gains at least $1000n-2$
+for the latter, more than the former's entire value, at most
+$198+q/4$. If a new agent holds two new goods, another without
+one violates $\EF$ against her. Thus each gets exactly one.
+By $\PO$ the only possible additional goods there are $a,c$.
+If any such good goes to a new agent, agent~3 cannot be empty
+by $\EF$, since that bundle contains two goods she values
+positively. Hence she holds the other of $a,c$. Only $b,d,e$
+remain for agents $0,1,2$. Their swap thresholds require
+at least $2+2+1$ goods if agent~3 holds $a$, and at least
+$1+1+2$ if she holds $c$, as agent~2 needs 10. Both are
+impossible. All original goods must therefore stay with old agents,
+whose allocation would witness $\D$ on the four rows.
+
+For the lottery, keep one new good at each new agent and use the
+two original outcomes. Every old agent has expected utility at
+least $1/2$. New agents prefer their goods to all old goods
+combined. Thus all new expected comparisons and all cross-group
+$\EF$ tests hold. Any weak Pareto improvement must still give
+each new agent a new good, exhausting them. If any original
+item went to a new agent, returning it to a positive old valuer
+would give a strict improvement on the original outcome for the old
+population. Otherwise all new utilities stay fixed and original
+$\PO$ again precludes a strict gain.
+\end{proof}
+
+
+A single outcome satisfying all expected comparisons would permit zero subsidies. Thus the minimum support size for these examples is two. We next change the hypothesis from a bound on the zeros to a bound on the number of distinct rows up to scale.
+
+\section{Two valuation types}
+
+A type consists of agents whose rows are positive multiples of a single nonnegative row. We allow a type with the zero row. A positive matching uses distinct agents and goods, joining an agent only to a good she values positively. Its weight is the sum of the assigned values, with no reward for cardinality.
+
+\begin{theorem}\label{types}
+Suppose there are at most two types. If $m\le n+1$ or no positive matching covers all agents, a fair lottery exists. It uses at most two allocations up to permutations within the types, and at most $2(n-1)$ labeled allocations.
+\end{theorem}
+
+Once the two mean comparisons below are feasible, the two-point bound is the support argument of \cite[Theorem~3.1 and Lemma~A.1]{ALMS}. Coupled cyclic shifts then give the labeled bound.
+
+\begin{proof}[Proof of Theorem~\ref{types}]
+Split the agents into two nonempty groups $A,C$ of sizes $q,k$, splitting a single type if needed. Normalize the rows within the groups to $a,c$. Positive row scaling preserves all within-row comparisons and hence $\F$. For now work at any fixed pair of positive group scales, absorbing them into $a,c$.
+
+Take a maximum-weight positive matching. If it covers all agents, then $m\le n+1$ by hypothesis, so Lemma~\ref{lem:one} applies. This already gives an allocation in $\F$ with no welfare-increasing bundle swap at these scales.
+
+In the remaining case call a group with an unmatched member $A$, interchanging names if needed. All goods of $P=\{g:a(g)>0\}$ must be matched, since an unmatched agent could take any free one. Give each unused good in turn to a member of $C$ of least current utility. An $A$ observer sees at most one positive good per bundle. A $C$ observer may delete the last addition to the rival's bundle, since its owner then had least utility in $C$ and utilities never fall. A bundle with no additions is empty or a singleton. This proves $\EF$. No permutation can increase the contribution of the matched items or that of the additions, each of which went to a highest valuer.
+
+In this unmatched case suppose $r$ items went to $A$. They have the $r$ largest differences $a(g)-c(g)$ on $P$ by the matching swap inequalities. Every remaining difference on $P$ is nonpositive, since an unmatched member of $A$ could replace the holder. In any allocation giving $A$ the subset $S$ of $P$, welfare is at most
+\[
+ c(G)+\sum_{g\in S}(a(g)-c(g)).
+\]
+The constructed allocation attains this bound for its own subset. A weak improvement requires $|S|\ge r$ to keep the original $r$ recipients positive. No such subset gives a larger sum. This proves global $\PO$, including when $P$ is empty.
+
+Return to the original group labels and normalized rows. For an allocation let $u$ be the mean $a$-value of the bundles of $A$ minus that of $C$, and $w$ the mean $c$-value of the bundles of $C$ minus that of $A$. At any scales $s,t>0$, averaging the $qk$ cross-group swap inequalities in the preceding construction gives $su+tw\ge0$. The hull of the points $(u,w)$ on $\F$ must meet the nonnegative quadrant. Otherwise strict separation from that quadrant gives a nonnegative linear functional strictly negative at every point. By finiteness we can make both coefficients positive, a contradiction. At most two points suffice, since in a two-dimensional hull we can move a feasible point northeast to the boundary. A lower-dimensional hull already lies on a segment.
+
+Randomly permute each selected allocation within its groups with uniform marginals. This preserves $\F$, equalizes expected comparisons within groups and turns the two cross comparisons into the stated means. To use at most $n-1$ permutations per allocation, cyclically shift the groups by $\lfloor qz\rfloor$ and $\lfloor kz\rfloor$ places for a single uniform $z\in[0,1)$. There are at most $q+k-2$ internal breakpoints.
+\end{proof}
+
+\section{The distribution of empty bundles}
+Existence alone gives no control over who receives a good in a particular draw. We now retain two types but give one population exclusive interest in a set of goods. This makes the number of empty bundles a function of a single subset. A prescribed subset need not allow an efficient allocation, so the converse below uses a replacement that can only decrease the count.
+
+
+Use two groups $A,C$ of identical normalized rows $a,c$, respectively, with $q,k\ge1$ and $n=q+k$. There are $p\le q$ common goods $P$, with strictly positive values in both rows $a,c$. The remaining $t\ge0$ goods $T$ have zero value to $A$ and strictly positive values to $C$. Put $B=c(T)$. The number of goods can now be arbitrary. For an allocation write $U$ for the subset of $P$ held by $C$, and $X$ for the number of agents with empty bundles.
+
+\begin{theorem}\label{laws}
+Consider laws on subsets $U\subseteq P$, $|U|\le k$, satisfying
+\begin{equation}\label{mom}
+ n\E a(U)\le k a(P),\qquad n\E c(U)\ge k c(P)-qB.
+\end{equation}
+Every fair lottery induces such a law and satisfies
+\begin{equation}\label{num}
+ X=F(|U|),\qquad F(j)=q-p+\max\{j,k-t\}.
+\end{equation}
+Conversely, any law in \eqref{mom} can be coupled with a fair lottery whose number of empty bundles is at most $F(|U|)$ almost surely. If $a=c$ on $P$, the lottery can realize the specified subset law exactly.
+\end{theorem}
+
+\begin{proof}
+By $\PO$ every good of $T$ goes to $C$. If some member of $A$ is empty, $\EF$ forces all common goods into distinct bundles. Otherwise $A$ consumes all common goods one per person because $p\le q$. Hence $q-p+|U|$ members of $A$ are empty. A member of $C$ values every good, so if any such agent is empty, every bundle contains at most one good. The total number empty is therefore the larger of $q-p+|U|$ and $n-p-t$, as claimed. Averaging the expected comparisons over ordered pairs between the groups in each direction gives
+\[
+ \frac{a(P)-\E a(U)}q\ge\frac{\E a(U)}k,\qquad
+ \frac{\E c(U)+B}k\ge\frac{c(P)-\E c(U)}q,
+\]
+which is \eqref{mom}. No symmetry of the input lottery was assumed.
+
+For each sampled $U$, maximize $c(V)-a(V)$ among $V\subseteq P$ satisfying
+\[
+ |V|\le |U|,\qquad a(V)\le a(U),\qquad c(V)\ge c(U).
+\]
+The set $U$ itself qualifies, and can be retained when $a=c$ on $P$. Give the goods of $P\setminus V$ to distinct members of $A$, and those of $V$ to distinct members of $C$. Distribute $T$ successively to members of $C$ of least current utility. As in Theorem~\ref{types}, deleting a common good for an $A$ observer, or the last addition to a bundle for a $C$ observer, proves $\EF$.
+
+In a weak improvement, each of the $p-|V|$ positive members of $A$ still needs a common good. Thus the new common set $D$ at $C$ has size at most $|V|$. Summing utilities within the groups gives $a(D)\le a(V)$ and $c(D)\ge c(V)$, since even all of $T$ contributes only $B$ to $C$. A strict improvement makes at least one of these inequalities strict. This contradicts the optimization, even if a competitor concentrates common goods or wastes some goods of $T$.
+
+The changes from $U$ to $V$ preserve \eqref{mom} in the favorable directions. Uniform permutations within groups now yield all expected comparisons. They also preserve $\EF$ and $\PO$ since the rows within each group coincide. Formula~\eqref{num} and $|V|\le|U|$ give the coupling.
+\end{proof}
+
+A feasible law always exists. Take the first $k$ positions of a uniform permutation of the $p$ goods of $P$ and $n-p$ blanks, discarding the blanks. Each good has inclusion probability $k/n$. Thus Theorem~\ref{laws} also gives existence for this model with any number of additional goods.
+
+\begin{corollary}\label{cost}
+For every nondecreasing function $f$ on $\{0,\ldots,n\}$, the minimum of $\E f(X)$ over fair lotteries equals the minimum of $\E f(F(|U|))$ subject to \eqref{mom}. Three sampled subsets suffice before the replacement and within-group permutations. The optimal value has a polynomial-size linear program.
+\end{corollary}
+The three-subset bound is the standard extreme-point bound for total mass and two moments \cite[Theorem~1]{Pin}. It places no such bound on the number of final allocations.
+\begin{proof}
+Necessity and the coupling give opposite bounds. More than three sets of positive probability allow a nonzero perturbation preserving mass and both moments. At an optimum, small perturbations in either direction must preserve the objective. Continue until a weight vanishes and repeat.
+
+For $0\le j\le\min(p,k)$ let $r_j$ be the probability of size $j$ and $y_{jg}$ the joint probability of size $j$ and inclusion of $g\in P$. Impose
+\[
+ r_j\ge0,\qquad \sum_j r_j=1,\qquad
+ 0\le y_{jg}\le r_j,\qquad \sum_{g\in P}y_{jg}=jr_j.
+\]
+Use $\sum_{j,g}a(g)y_{jg}$ and $\sum_{j,g}c(g)y_{jg}$ in \eqref{mom}, minimizing $\sum_j r_j f(F(j))$. For $r_j>0$, the ratios $y_{jg}/r_j$ are in the unit cube and sum to $j$. A nonintegral vector has at least two fractional coordinates. Transfer mass between two of them in both directions up to a boundary, and mix the two results to restore the vector. Induction gives a distribution on $j$-subsets. This proves exactness of the program for the value. The subset optimization in the proof of Theorem~\ref{laws} is separate.
+\end{proof}
+
+\subsection{Sharp probabilities at a fixed population size}
+
+Suppose $p=q\ge k$ and $t\ge k$. A positive matching covers all agents, using $P$ for $A$ and distinct goods of $T$ for $C$. When all common values equal one, Theorem~\ref{laws} gives an especially simple description. A law of $X$ on $\{0,\ldots,k\}$ is attainable if and only if its mean $\mu$ satisfies
+\begin{equation}\label{range}
+ \max\{0,q(k-B)/n\}\le\mu\le qk/n.
+\end{equation}
+Indeed $X=|U|$, and any subsets of the requested sizes can be used.
+
+\begin{theorem}\label{sharp}
+For fixed $p=q\ge k$ and $t\ge k$, allow arbitrary positive common values in the two rows and arbitrary positive additional values in $C$. The supremum over these profiles of the minimum expected number of empty bundles is $qk/n$. For $1\le r\le k$, the supremum of the minimum probability of at least $r$ empty bundles is
+\[
+ \max\left\{0,\frac{qk/n-r+1}{k-r+1}\right\}.
+\]
+\end{theorem}
+\begin{proof}
+For the upper bounds sample a size with mean $\mu=qk/n$, then a uniform subset of that size. The inclusion probabilities $k/n$ give \eqref{mom}. Below or at $r-1$ a mean can be attained using sizes at most $r-1$. Above it mix $r-1$ and $k$. The coupling gives the claimed bounds. Conversely, the unit common values in \eqref{range} force $\mu$ arbitrarily close to $qk/n$ as $B$ decreases to zero. For every such law,
+\[
+ \mu\le (r-1)\Prob(X<r)+k\Prob(X\ge r).
+\]
+This proves sharpness.
+\end{proof}
+
+\begin{corollary}\label{three}
+For every $n\ge 2$, with $m=n+1$ and at most three zeros per row, every $\EF$ allocation has at most two empty bundles. For each $\varepsilon>0$ there exist $n\ge4$ and a profile in this domain admitting a positive covering matching and a fair lottery. Under every fair lottery for that profile, exactly two agents receive empty bundles with probability greater than $1-\varepsilon$.
+\end{corollary}
+\begin{proof}
+Any empty observer sees at least $n-2$ goods positively and they must lie in separate bundles. For sharpness take $k=2$, $t=3$ and $q=n-2\ge2$ in Theorem~\ref{sharp}, with $r=2$. The resulting bound tends to one. Explicitly, with common values one and each additional value $e>0$ at $C$, the probability is at least $q(2-3e)/n-1$ by \eqref{range}. Choose $q$ large and $e$ small.
+\end{proof}
+
+In these examples take $e<1/3$ and multiply the rows in $C$ by $s$ with $s(1-e)>1$. Every maximum-weight positive matching uses all common goods since an unused one could improve a recipient without one. Both members of $C$ must hold common goods, since replacing an $A$ holder and dropping a possible additional item gains at least $s(1-e)-1$. Thus all three additional goods remain unmatched. Changing units has no effect on the set of fair lotteries.
+
+
+\section{Uniform access to dominant goods}
+In the opening example, both populations compete for $n-2$ goods. The two remaining agents after these goods are assigned need not be empty-handed. We can distribute these two positions uniformly even without identical rows, provided each of the $n-2$ goods is worth more than all three remaining goods together to every agent. The following generalization uses the same weighted criterion as the payment bridge. Its proof is in the appendix.
+
+\begin{theorem}\label{thm:group}
+Let $2\le k\le n$ and $m=n-k+3$. Partition the goods into a set
+$H$ of $n-k$ designated goods and a set $T$ of three other goods.
+Suppose $v_i(g)>v_i(T)$ for every agent $i$ and every $g\in H$.
+There is a fair lottery in which the agents without a designated good
+form a uniform $k$-subset, and every other agent receives exactly
+one designated good.
+\end{theorem}
+
+Kavitha et al.\ \cite[Proposition~4]{KPVVY} give an ordinal guarantee for lexicographic preferences. Here dominance imposes no ordering within $T$, and the conclusion specifies the joint law of the missing set.
+
+The case $k=2$ has $n+1$ goods. At $k=n$ the hypothesis on $H$
+is vacuous. There is no restriction on zeros or ties on $T$.
+An agent with a designated good may also receive goods from $T$. In this section $k$ refers to the number who miss a designated good, independently of the earlier populations.
+
+\section{Scope and open questions}
+
+The uniform set in Theorem~\ref{thm:group} specifies who misses a designated good. Some of those agents may still receive goods from $T$. Corollary~\ref{three} counts agents with no goods at all. Its examples can satisfy the dominance assumption, so the uniform assignment of designated goods is consistent with a high probability of two empty bundles.
+
+Without dominance, a recipient can surrender a designated good in exchange for several others. The efficiency comparison in the appendix then loses its separate welfare bound. For arbitrary additive preferences with at most three zeros per row and $m\le n+1$, it remains open here whether a fair lottery always exists.
+
+
+\clearpage
+\paragraph{Availability.}
+All proofs are analytical. The supplement gives two independent integer enumerations of the four-agent example and scripts for the larger examples and the empty-bundle bounds. These checks are optional.
+
+\paragraph{Contributions and AI use.}
+Lemmarc is the issuing research initiative. Its human maintainer selected the problem, directed and coordinated the research, set verification requirements and oversees governance and release decisions. OpenAI Codex systems conducted mathematical exploration, generated and refined proofs, and prepared the manuscript. Their work included example searches, software implementation and exact computational checks. Separate AI reviewers independently examined the arguments and implementation. There has been no external human peer review.
+
+\appendix
+\section{Proof of the uniform distribution theorem}
+Fix a positive scaling and a balanced array $f$. Use $v$ for the
+scaled valuations throughout the construction. The score is the weighted sum in Lemma~\ref{lem:menu}. Scaling preserves
+$\EF$ and every Pareto comparison. For $t\in T$ put
+\[
+ h_i(t)=\sum_u f_{ui}\bigl(v_i(t)-v_u(t)\bigr)
+\]
+and extend $h_i$ additively to subsets of $T$. By balance, the score
+from $T$ is the sum of $h_i(t)$ over assignments of goods $t$ to
+owners $i$. A highest valuer of $t$ has nonnegative score there,
+and a zero valuer has nonpositive score.
+
+Choose a uniform $k$-subset $S$ of agents. Assign $H$ bijectively to
+the others to maximize total value. This gives nonnegative expected
+score on $H$. Indeed any permutation of the recipients, including
+the empty positions, produces a feasible assignment for the permuted
+set $S$. This set is still uniform, so the permutation cannot
+increase average welfare. Applying this observation to a cycle fixing
+all other seats proves the score inequality for the unit flow around
+that cycle. Every nonnegative balanced flow is a sum of nonnegative
+multiples of such flows, by successively subtracting the minimum
+weight on a positive cycle. Each step removes an edge, and balance
+ensures that a positive cycle exists whenever any flow remains.
+
+For $T$ we sum over all $k$-sets $S$, omitting the common probability
+factor. Our first comparison uses a maximum-weight matching for each
+$S$. To allow for changes in who receives the three goods, we compare
+the items assigned to all agents facing the same set of $k-1$
+partners.
+
+\subsection{Matching values with a repeated agent}
+
+For a multiset $R$ of agents, let $W(R)$ be the maximum total value
+of a partial matching between the labeled copies in $R$ and $T$,
+using only positive edges. Write $R+i$ for the addition of a fresh
+copy of $i$, even when $i$ is already present. Define
+\[
+ s_i(R)=W(R+i)-W(R).
+\]
+For each $S$ choose one optimal matching. If it has two positive
+recipients, break ties among matchings with the same utility vector
+to maximize $c(t)=\max_j v_j(t)$ on the free item $t$.
+
+For a $(k-1)$-set $K$ and $i\notin K$ let $M_i(K)$ denote the item
+assigned to $i$ in the chosen matching on $K+i$, possibly empty.
+We use the same matching for all descriptions of a given $S=K+i$.
+Replacing $i$ by $u$ and dropping a zero edge if necessary gives
+\[
+ W(K+u)\ge W(K+i)-v_i(M_i(K))+v_u(M_i(K)).
+\]
+Consequently
+\begin{equation}\label{eq:matching-score}
+ h_i(M_i(K))\ge \sum_u f_{ui}\bigl(s_i(K)-s_u(K)\bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:diagonal}
+The right sides of \eqref{eq:matching-score} sum to a nonnegative
+quantity over all $(k-1)$-sets $K$ and $i\notin K$.
+\end{lemma}
+\begin{proof}
+By balance their sum equals
+\[
+ \sum_{u,i} f_{ui}\sum_{K\ni i}\bigl(s_u(K)-s_i(K)\bigr).
+\]
+Let $b_i=\sum_{K\ni i}s_i(K)$. For $u\ne i$ the inner sum equals
+\[
+ b_u-b_i+
+ \sum_{\substack{|L|=k-2\\ L\cap\{u,i\}=\emptyset}}
+ \bigl(s_u(L+i)-s_u(L+u)\bigr).
+\]
+Indeed the sets containing both endpoints cancel in the difference
+between the two sums of $s_u(K)$ over sets containing $i$ and sets
+containing $u$. The $b$ terms cancel by balance. Each remaining
+difference is nonnegative by
+\begin{equation}\label{eq:two-copies}
+ W(L+i+u)+W(L+u)\ge W(L+2u)+W(L+i),
+\end{equation}
+where $2u$ denotes two copies of $u$.
+
+Inequality~\eqref{eq:two-copies} follows directly from Murota's local exchange inequality for assignment valuations \cite[(3.26) and Theorem~3.2, (3.6)]{Mur}. Add one zero-weight dummy good per labeled agent copy. A partial matching extends to cover the selected copies exactly, and deleting dummy and zero edges preserves weight. Apply the three-element inequality at $L$ with distinct new labels $u_1,u_2,i$. The two alternatives on its right have equal value by interchangeability of the copies of $u$.
+
+For a direct matching proof, superimpose optimal matchings for
+$L+2u$ and $L+i$, respectively, identifying the labeled agents of
+$L$ and keeping the two edge colors. If one copy of $u$ is unmatched
+in the first matching, discard it and allow an extra copy in the
+second. Otherwise the two copies of $u$ start alternating paths,
+since each has degree one. They cannot be endpoints of the same
+path. Such a path would have even length by bipartiteness and hence
+opposite colors at its ends. At most one path meets $i$. Exchange
+colors along the other path, moving one copy of $u$ to the second
+matching and keeping $i$ there. This preserves total weight and gives
+feasible matchings for the left side of \eqref{eq:two-copies}.
+\end{proof}
+
+\subsection{Changing the options against partners who want only one good}
+
+Suppose all the goods of $T$ wanted by at least one member of $K$
+are contained in $\{x\}$. Here an agent wants a good if she values
+it positively. If nobody in $K$ wants any item of $T$, choose any
+fixed $x\in T$. Put
+\[
+ Y=T\setminus\{x\},\qquad a=\max_{r\in K} v_r(x),\qquad
+ D=\{i:v_i(Y)>0\}.
+\]
+Thus $D$ is disjoint from $K$, and for every $i$,
+\[
+ s_i(K)=\max\bigl\{v_i(x)-a,\ \max_{y\in Y}v_i(y)\bigr\}.
+\]
+Define a new value $g_i$ by the following two options in each case,
+where the first option carries a charge $a$ and the second is free.
+\[
+ g_i=
+ \begin{cases}
+ \max\{v_i(x)-a,v_i(Y)\}
+       &\text{if some $r\in K$ has $h_r(x)>0$},\\
+ \max\{v_i(T)-a,v_i(Y)\}
+       &\text{otherwise}.
+ \end{cases}
+\]
+In both cases $g_i\ge s_i(K)$, with equality off $D$. Hence
+\begin{equation}\label{eq:change-options}
+ \sum_{i\in D}\sum_u f_{ui}(g_i-g_u)
+ \ \ge\
+ \sum_{i\in D}\sum_u f_{ui}\bigl(s_i(K)-s_u(K)\bigr).
+\end{equation}
+Indeed the difference would be zero if summed over all agents by
+balance. For $i$ outside $D$ every term in the difference is
+nonpositive.
+
+For $i\in D$ let $B_i(K)$ be a bundle attaining $g_i$. In ties take
+$Y$ in the first case and $T$ in the second. Both bundles and their
+charges are the same options for every agent facing $K$. In
+particular $u$ can take the option chosen by $i$, which gives
+\[
+ h_i(B_i(K))\ge \sum_u f_{ui}(g_i-g_u).
+\]
+Prescribe this contribution in place of $h_i(M_i(K))$ for $i\in D$.
+Retain the original matching contributions for all other $i\notin K$,
+and for all $i\notin K$ when the members of $K$ collectively want at
+least two items of $T$. By Lemma~\ref{lem:diagonal},
+\eqref{eq:matching-score} and \eqref{eq:change-options}, the sum of
+the prescribed contributions over all sets and their members is
+nonnegative.
+
+\subsection{Realization and efficiency}
+
+\begin{proof}[Proof of Theorem~\ref{thm:group}]
+Fix $S$. We meet the sum of its prescribed contributions by a complete
+allocation satisfying $\EF$ and $\PO$. Give any goods left over by
+the rules below to globally highest valuers, breaking ties arbitrarily.
+Such assignments have nonnegative score. A designated recipient can
+delete a rival's designated good if present and then faces at most
+$T$. In any weak Pareto improvement every designated recipient must
+retain a designated good. These goods are exhausted, and their total
+welfare cannot rise. Thus only members of $S$ remain to be checked
+for $\EF$, and for efficiency it suffices to bound total welfare on
+$T$ in any proposed improvement.
+
+\paragraph{Every member of $S$ wants at most one item of $T$.}
+Retain the matching. Each wanted good is held by one of its positive
+valuers in $S$, as no two distinct goods compete for such an agent.
+A changed prescription at $i$ requires that $i$ want a good outside
+$\{x\}$ while all other members want at most $x$. Thus $i$ is the
+sole interested member for her item, receives it, and meets the
+prescription since other items have nonpositive score for her.
+This handles simultaneous changes at different members of $S$.
+Each member of $S$ can delete a rival's designated good if present. Every item of $T$ she wants stays in $S$, where she can delete it. Every positive matching recipient must keep her item, and
+the remaining goods are already at highest valuers. This proves
+both guarantees.
+
+\paragraph{Some $i$ wants at least two items of $T$, and her partners
+collectively want at most one.}
+Here $K=S\setminus\{i\}$ falls under the change of options, with
+$i\in D$. No other member can have a changed prescription since her
+partners include $i$. When giving a bundle to $i$ we leave out items
+worth zero to her, which only improves her score. Use the following
+rules.
+\begin{enumerate}
+\item If some $h_r(x)>0$ in $K$ and $i$ chooses $\{x\}$, give her
+$x$. Her value for $x$ exceeds $a+v_i(Y)$, so she also had $x$ in
+the matching and all her partners were unmatched. Give $Y$ to global
+maximizers item by item. She can cover $Y$ even if it forms a single
+bundle, and must keep $x$ in any improvement.
+\item If some $h_r(x)>0$ in $K$ and $i$ chooses $Y$, give her the
+items of $Y$ she wants and give $x$ to a member of $K$ maximizing
+$h_r(x)$. This agent values $x$ positively. Her score covers all the
+matching terms of $K$ since at most one member had $x$.
+\item If every $h_r(x)\le 0$ in $K$ and $v_i(x)\ge a$, give $i$
+everything she wants. This includes $x$ if anyone in $S$ wants it.
+The original contributions of $K$ sum to at most zero.
+\item If every $h_r(x)\le 0$ in $K$ and $v_i(x)<a$, give $i$ the
+items of $Y$ she wants and keep $x$ with its original matching
+recipient in $K$. Such a recipient exists since assigning $x$ at
+value $a$ and a wanted item of $Y$ to $i$ beats giving $x$ to $i$
+or leaving it unused.
+\end{enumerate}
+In the last three cases $i$ lacks at most one item she wants, and
+either $x$ must stay with a holder who wants only $x$, or $i$ holds
+all her positive items. Thus all goods wanted by the group are
+fixed in any improvement. For members of $K$, the only possible positive item of $T$ is $x$. When wanted it stays in $S$, so no rival holds it together with a designated good. In all four cases the goods whose owners are not
+forced have been placed at global maxima. This proves $\EF$ and $\PO$.
+
+\paragraph{All other cases.}
+There are no changed prescriptions. The matching has at least two
+positive recipients. Otherwise a member wanting at least two goods
+must be the only matched agent, since an unmatched agent values all
+free goods at zero. All her partners would then want at most her
+item, an earlier case. Retain the matching and assign the free good,
+if any, to a global maximum. Every member of $S$ values her own bundle at least as much as any free
+item by matching optimality. Deleting a rival's matched or designated
+good when present proves $\EF$.
+
+If all three goods are matched, the three positive recipients must
+stay positive. Counting gives the matching welfare bound. With two
+matched recipients, both must remain positive on $T$. Starting with
+the chosen matching and its free item $t$, whenever the current free
+item is the entire holding from $T$ of one of those two agents in a
+proposed improvement, switch her matching edge to it. Her matched
+utility cannot fall by domination or rise by optimality. Each switch
+fixes one more agent at her proposed singleton. At termination delete
+the then free item $r$ from the competing allocation. Both positive
+recipients still hold an item of $T$ by the stopping condition. This
+leaves a matching of the two remaining goods, allowing zero edges.
+Thus competing welfare on $T$ is at most
+$W(S)+c(r)\le W(S)+c(t)$ by the tie rule, since the matching vector
+has stayed fixed. This bound is attained by our allocation, excluding
+a strict improvement.
+
+For each test these choices give a uniform lottery with nonnegative
+expected score. Apply Lemma~\ref{lem:menu} to the finite family of
+uniform lotteries with one eligible outcome for each $S$, assigning
+$H$ bijectively to its complement. The resulting mixture preserves
+uniformity and satisfies all expected envy inequalities simultaneously.
+\end{proof}
+
+\clearpage
+\begingroup
+\small\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}

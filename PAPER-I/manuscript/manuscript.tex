@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Fair and efficient lotteries for three agents and five indivisible goods},pdfauthor={Lemmarc},pdfsubject={Fair division of indivisible goods}}
+\newcommand{\Prob}{\mathbb P}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<-9>cmsy8<9->cmsy10}{}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EF}{\mathrm{EF1}}
+\newcommand{\PO}{\mathrm{PO}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title{Fair and efficient lotteries for three agents\\and five indivisible goods}
+\author{Lemmarc}
+\date{Version 1.0.0 --- December 15, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Three agents divide five indivisible goods. For arbitrary nonnegative additive real valuations, there is an ex-ante envy-free lottery whose every outcome is envy-free up to one good and integrally Pareto optimal. One rational lottery works for all cardinal realizations of a given triple of weak orders on bundles. The proof is computer-assisted. A finite forest of bundle comparisons specifies the lotteries. We verify their expected margins on integer generators of cones and rule out every integral Pareto improvement by retaining strict inequalities along each path. The proof covers all ties and zeros. It follows that a three-agent counterexample to randomized compatibility would require at least six goods.
+\end{abstract}
+
+\section{Introduction}
+A lottery can eliminate envy in expectation by giving each agent the same chance at each good. Such a lottery can waste goods in individual outcomes. Even with equal marginal probabilities, it can give one agent everything. We ask when expected envy-freeness is compatible with two requirements on each realized allocation. Envy must disappear on removing at most one good from an envied bundle, and no reallocation may improve one agent's utility without hurting another.
+
+The distinction between the expected and realized comparisons suggests an ordinal approach. Whether an allocation meets the two realized requirements depends only on how each agent orders bundles. Expected envy, however, depends on the sizes of utility differences. We show that with three agents and five goods the same probabilities can be used however large or small those differences are, provided all bundle comparisons, including equalities, are preserved.
+
+\paragraph{Related work.}
+Freeman, Shah and Vaish \cite[p.~25]{FSV} asked whether ex-ante envy-freeness and realized envy-freeness up to one good (EF1) can be combined with Pareto optimality in every outcome. Aziz, Freeman, Shah and Vaish \cite[Theorems~2, 4 and~5]{AFSV} obtain the two fairness guarantees together. Even for two agents the combination with efficiency can fail if one requires stochastic-dominance envy-freeness or allows fractional Pareto improvements. With integral comparisons, Aziz \cite[Theorems~4 and~5]{Az} obtains the stronger deletion guarantee EFX for two agents, but the corresponding lottery can fail for three agents and four goods. EFX here requires that removing any positively valued good from the rival's bundle eliminate envy.
+
+For a common pair of item values, Bu et al.\ \cite[Theorem~5.1]{Bu} achieve ex-ante envy-freeness with EFX and fractional Pareto optimality. For lexicographic preferences, Kavitha et al.\ \cite[Proposition~4]{KPVVY} obtain stochastic-dominance envy-freeness with EF1 and Pareto optimality. Panchapakesan and Vaish \cite[Theorem~4.4]{PV} obtain ex-ante envy-freeness with EFX and Pareto optimality for three lexicographic agents. Our five-good result permits arbitrary bundle comparisons consistent with nonnegative additivity.
+
+Panchapakesan and Vaish \cite[Theorem~3.1]{PV} and Aziz, Lu, Mackenzie and Suzuki \cite[Theorem~3.5]{ALMS} give a sufficient condition using subsidies. At every positive rescaling of the agents' utilities, seek one EF1 and Pareto-optimal allocation whose envy can be eliminated by adding a payment to each bundle. This all-scales condition yields a lottery without payments. The subsidy premise can fail already for three agents and five strictly positive goods. In the example of \cite[Theorem~5.1 and Appendix~D]{ALMS}, every EF1 and Pareto-optimal allocation admits a welfare-increasing exchange of two bundles. Summing the two corresponding envy inequalities cancels the payments and rules out such an exchange. Those authors also give a fair lottery for that example. Our result concerns all profiles at this size and uses no deterministic payment premise.
+
+\paragraph{Proof strategy.}
+The signed subset comparisons come from the geometry of representable comparative probability orders \cite[Section~2.4]{CSS}. We include all equality faces and the zero row. We cover the domain by products of row regions. To test whether a given competitor can dominate anywhere in a product, we solve one feasibility problem per row.
+
+\section{The five-good theorem}
+Let $N=\{0,1,2\}$ and $G=\{0,1,2,3,4\}$. Agent $i$ has a row $v_i\in\R_{\ge0}^5$ and values $S\subseteq G$ at $v_i(S)=\sum_{g\in S}v_i(g)$. An allocation is an owner function $A:G\to N$, with possibly empty bundles $A_i=A^{-1}(i)$. For $i\ne j$ put
+\[
+ d_{ij}(A)=v_i(A_i)-v_i(A_j).
+\]
+An allocation satisfies $\EF$ if for each such pair either $d_{ij}(A)\ge0$ or removing one good from $A_j$ makes the difference nonnegative. Integral Pareto optimality ($\PO$) excludes any owner function $B$ for which
+\[
+ v_i(B_i)\ge v_i(A_i)\quad(i\in N),\qquad
+ v_l(B_l)>v_l(A_l)\quad\text{for some }l\in N.
+\]
+The competitor need not satisfy $\EF$. The comparison class consists of all $3^5=243$ integral allocations. Write $\F(v)$ for those satisfying both $\EF$ and $\PO$. A lottery is \emph{compatible} at $v$ if it is supported on $\F(v)$ and $\E d_{ij}\ge0$ for all six ordered pairs. The latter requirement is ex-ante envy-freeness.
+
+A \emph{cell} is an entire equivalence class of profiles with exactly the same three weak orders on the $32$ subsets of $G$, keeping all labels. Equivalently, the signs of $v_i(S)-v_i(T)$ are prescribed for every $i,S,T$.
+
+\begin{theorem}[Computer-assisted]\label{main}
+Every profile admits a compatible lottery. More precisely, for every cell $C$ there exist integers $w_A\ge0$ with
+\[
+ 1\le W=\sum_A w_A\le 1029,\qquad |\{A:w_A>0\}|\le11,
+\]
+such that the lottery $\Pr(A)=w_A/W$ is compatible at every $v\in C$.
+\end{theorem}
+The bounds describe this construction. For a fixed profile, the support bound of \cite[Theorems~3.1 and~3.4, Lemma~A.1]{ALMS} gives at most six outcomes whenever feasibility holds. It permits the probabilities and outcomes to vary within the cell. We do not assert optimality of either bound in Theorem~\ref{main}.
+
+\begin{corollary}\label{pad}
+The conclusion holds for three agents and any number of goods from zero through five. A three-agent counterexample to randomized compatibility requires at least six goods.
+\end{corollary}
+\begin{proof}
+Pad with goods worth zero to everyone. Each original cell determines a padded cell by ignoring the added items in every comparison. Project the lottery back and add the weights of coincident outcomes. Expected differences do not change. If a removed good witnessing $\EF$ was a dummy, no deletion is needed. A strict Pareto improvement would extend by restoring the dummies, contradicting $\PO$ before projection.
+\end{proof}
+
+\section{Covering the domain by comparisons}
+Each tree starts with a ranking of the individual goods for each agent. A ranking is a list from least to most valuable, breaking ties arbitrarily. Write $d(p,q)$ for the number of unordered pairs of goods occurring in opposite orders in two lists. For a triple $p$ define
+\[
+ D(p)=\sum_{i<j}d(p_i,p_j),\qquad Q(p)=\sum_{i<j}d(p_i,p_j)^2 .
+\]
+At the root for $p$ require the rows to be nondecreasing along their lists. Require a strict increase across any adjacent pair whose transposition in that list alone increases $(D,Q)$ lexicographically.
+
+\begin{lemma}\label{rank}
+Taken over all ranking triples, the roots cover every cell, in the sense that each cell lies entirely in at least one root.
+\end{lemma}
+\begin{proof}
+The possible refining triples are the same throughout the cell. Take one maximizing $(D,Q)$ among them. A tie at a required strict increase would permit a better refinement by that very transposition.
+\end{proof}
+
+The two scores are invariant under simultaneous renaming of goods and reordering of agents. Rename goods to make the first list $01234$. This gives $120^2$ normalized triples. To check a collection of roots, start with all these triples. For each supplied root reorder its lists in all possible ways and normalize again, removing the resulting triples from the collection still needed. Exhaustion proves coverage up to symmetry. No disjointness of root regions is required.
+
+In the sorted coordinates $x$ of an observer, every comparison has the form $h\cdot x$ with $h\in\{-1,0,1\}^5$. Conversely each such form compares the subsets of positive and negative positions. Each internal node specifies an observer and one form. The left branch adds $h\cdot x\le0$, the right branch $h\cdot x>0$. Thus a cell entering a tree follows a single path. Each leaf region is a product of three row regions, even when some of the comparisons force ties.
+
+\paragraph{Example.}
+The first root has three identical lists $01234$. All adjacent increases must be strict. The first two left branches impose $v_0(0)=v_1(0)=0$ and lead directly to a leaf. Its three equiprobable words list the owners in good order, starting at good~0.
+\[
+ 22012,\qquad 20120,\qquad 21201.
+\]
+Each good except good~0 reaches each agent with probability $1/3$. Good~0 goes to the only agent who might value it. This proves expected fairness on that leaf. The tests below also certify both realized requirements there.
+
+\section{Finite tests for real rows}
+Orient each row constraint as $h\cdot x\ge0$ or $h\cdot x>0$. Include $0\le x_0\le x_1\le x_2\le x_3\le x_4$. Let $H$ list the strict normals, and let $K$ be the closed cone obtained by relaxing those signs to weak inequalities.
+
+\begin{lemma}\label{rays}
+Let $R$ consist of all primitive nonnegative nondecreasing integer vectors in five coordinates, of maximum entry at most $16$, orthogonal to four independent ternary normals. Then $R\cap K$ generates $K$ by nonnegative linear combinations. The statement still holds upon adding any weak bundle comparison to $K$.
+\end{lemma}
+\begin{proof}
+Primitive means that the coordinate gcd is one. If $K=\{0\}$ the empty sum suffices. Otherwise intersect $K$ with $\sum_g x_g=1$. The section is compact by nonnegativity. At a vertex, active homogeneous constraints have rank at least four. Indeed, at lower rank there is a nonzero direction annihilating these normals and the coordinate sum. Small movements in both directions preserve every inactive inequality, contradicting extremality.
+
+Take four independent active rows. The five alternating signed maximal minors give a nonzero null vector by determinant expansion. Each minor is bounded in absolute value by $2^4$ by Hadamard's inequality, since each row of a four-column submatrix has length at most two. Orient the vector along the vertex and divide out its gcd. The resulting ray representative belongs to $R\cap K$.
+
+The section is the convex hull of its vertices. For instance, through a nonvertex take a line in its minimal face and express the point as a combination of the two endpoints in smaller faces. Induction on dimension suffices. Scaling gives the conclusion. An additional weak comparison still has a ternary normal, so the same argument applies.
+\end{proof}
+
+\begin{lemma}\label{strict}
+There exists a row in $K$ satisfying all the prescribed strict signs if and only if each $h\in H$ is positive on at least one member of $R\cap K$.
+\end{lemma}
+\begin{proof}
+Generation gives necessity. Sum one witness per strict sign. All other summands contribute nonnegatively to that sign. If $H$ is empty take zero.
+\end{proof}
+For a nonempty region its closure is $K$, since adding any positive multiple of a feasible row restores the strict signs. The distinction matters for $\PO$. The origin belongs to every relaxed intersection and may satisfy none of the strict constraints.
+
+\section{Checking a common lottery}
+Fix a nonempty leaf and use $R_i=R\cap K_i$ and $H_i$ for observer $i$. The leaf lists distinct allocations with positive weights of total $W$. Put $M_j(g)=\sum_{A:A(g)=j} w_A$. In each test express all bundles and item coefficients in the observer's sorted coordinates.
+
+\begin{lemma}\label{leaf}
+The normalized weights give a compatible lottery throughout the leaf if the following tests pass.
+\begin{enumerate}
+\item For every $i\ne j$ and $r\in R_i$, require
+\[
+ \sum_g r(g)\bigl(M_i(g)-M_j(g)\bigr)\ge0.
+\]
+\item For every listed $A$ and $i\ne j$, delete the last good of $A_j$ in $i$'s order if nonempty, leaving $T$. Require $r(A_i)\ge r(T)$ for every $r\in R_i$.
+\item For each listed $A$ and each competitor $B$, let $h_i$ be the indicator of $B_i$ minus that of $A_i$. Compute
+\begin{align*}
+ S_i &\iff \exists r\in R_i\quad h_i\cdot r>0,\\
+ L_i &\iff \forall a\in H_i\quad \exists r\in R_i\quad
+            h_i\cdot r\ge0\ \mathrm{\ and\ }\ a\cdot r>0 .
+\end{align*}
+Reject if every $L_i$ holds and at least one $S_i$ holds.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The first expression extends linearly to $K_i$ by Lemma~\ref{rays}. At the actual row, division by $W$ gives the expected difference. The deletion in the second test removes a largest good everywhere on the region, even at a tie. The remaining comparison is linear, so the same extension proves $\EF$.
+
+For the third test, $S_i$ is exactly the possibility of strict gain on the row region. Necessity follows from generation. For sufficiency add a sufficiently large multiple of the positive ray to any feasible row. Strict path constraints persist. Also, $L_i$ is exactly the possibility of weak gain. Apply Lemma~\ref{rays} to $K_i\cap\{x:h_i\cdot x\ge0\}$ and then Lemma~\ref{strict} with all original strict signs. In particular $S_i$ implies $L_i$.
+
+For the same fixed $B$, take one strict witness and independent weak witnesses for the other rows. Together the witnesses give a profile in the leaf at which $B$ dominates $A$. Conversely any domination gives exactly these possibilities. Thus rejection detects precisely the existence of a Pareto improvement somewhere on the leaf. This argument treats a null observer as indifferent and never infers efficiency by continuity.
+\end{proof}
+
+\section{The computer-assisted step}
+\paragraph{Generating the certificate.}
+The search grouped sorted weak orders by their path comparisons. For a proposed support it distinguished allocations already known to pass the realized tests across the product from those with unresolved comparisons. A floating-point simplex calculation sought nonnegative weights with total at most one and nonnegative margins on the current generators. The objective rewarded safe columns with coefficient one and uncertain columns with $0.2/(1+b)$, where $b$ counts conflicting competitors. Proposed weights were converted to integers. Unresolved comparisons in the realized tests suggested splits, with balanced splits available when a proposal failed. No numerical feasibility or infeasibility decision is a premise of the proof.
+
+\paragraph{Verification.}
+The verifier \texttt{cones.cpp} enumerates the primitive candidates of Lemma~\ref{rays} and tests rank by integer elimination on vanishing normals. It finds $125$ rays. It verifies root coverage, recomputes all strict gaps, visits both children of each split and checks nonemptiness by Lemma~\ref{strict}. At a child it filters the retained rays by the new weak inequality, recording a strict requirement on a right turn. Lemma~\ref{rays} justifies filtering even when a cut creates new extreme rays, since the initial list already includes them. At every leaf it performs Lemma~\ref{leaf} on the decoded weights. The complete run gives the following counts.
+\begin{center}
+\begin{tabular}{lr}
+\hline
+Ranking roots & 2,467\\
+Internal comparisons & 503,346\\
+Leaves & 505,813\\
+Positive-weight occurrences & 2,016,867\\
+Occurrence--competitor pairs & 490,098,681\\
+Maximum path length & 40\\
+Maximum support & 11\\
+Maximum total weight & 1,029\\
+\hline
+\end{tabular}
+\end{center}
+The pair count includes all $243$ competitors per occurrence. A single impossible weak gain suffices to stop a competitor test.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix a cell. Lemma~\ref{rank} supplies a common refining triple, which the coverage check identifies up to relabeling with a supplied root. Apply the same relabeling to the whole cell. Each branch decision is constant there. The verified tests at the resulting leaf imply compatibility by Lemma~\ref{leaf}. Undoing the permutations transports all bundles, comparisons and competitors bijectively and preserves the weights. The verified maxima give the two bounds.
+\end{proof}
+
+\paragraph{Scope of formal verification.}
+The accompanying Lean development proves a conditional implication over linearly ordered fields. Its theorem \texttt{orbitForest} assumes an invariant score and the existence in each ranking orbit of a tree with proved leaf hypotheses. It deduces one vector of natural masses for all profiles sharing a given profile's weak orders. The score $301D+Q$ implements our ordering because $0\le Q\le300$. The concrete score identification, generation of rays, decoding, coverage computation, leaf data, numerical bounds and padding are outside this kernel check. The real-valued theorem rests on the mathematical arguments and exact computation together. It leaves the question for six or more goods unresolved.
+
+\appendix
+\section{Specification and replay}
+The sole data input is \texttt{forest.bin.gz}. Its decompressed length is $6{,}057{,}019$ bytes. All indices start at zero. Read a root as three byte indices into the lexicographically ordered list of the $120$ permutations. Read its tree in preorder.
+\begin{itemize}
+\item A zero byte denotes a split. Read an observer byte and a byte $f\in[0,242]$. The five ternary digits of $f$, least significant first, minus one each give the normal in sorted coordinates. Read the nonpositive subtree before the positive one.
+\item A positive byte counts support entries. Each has an allocation byte in $[0,242]$ and a positive integer in unsigned base $128$, low groups first with the high bit indicating continuation. The five ternary digits of the allocation, \emph{most} significant first with leading zeros, give the owners in original good order.
+\end{itemize}
+Repeat until the normalized rankings are exhausted and require end of input. For subset indicators encoded in powers of three starting at the lowest position, adding their difference to $121$ encodes a comparison. Negating a normal replaces $f$ by $242-f$.
+
+\paragraph{Arithmetic.}
+The direct verifier admits at most four bytes per weight, with value at most $10^7$, and at most $243$ distinct outcomes. Thus an absolute weighted margin is bounded by $5\cdot16\cdot243\cdot10^7$, within signed 64-bit range. During rank testing each reduction by a stored pivot row of magnitude at most $b$ multiplies the current bound by at most $2b$. The first three stored rows have bounds $1,2,8$, and reducing against all three gives at most $128$, within signed 32-bit range.
+
+\paragraph{Reading a root.}
+For example, the first three bytes are all zero. Each of the next two triples of bytes begins with zero and ends in $122$, encoding the comparison $x_0$ with zero, first for agent~0 and then for agent~1. The next byte is three. The allocation bytes $221,177,208$, each followed by weight one, decode to the three words of Section~3.
+
+\paragraph{Alternative verification.}
+The standard-library checker \texttt{replay.py} reconstructs the weak bundle orders. Starting with $R$, for each of the $121$ comparisons up to sign it retains the distinct subsets obtained by intersecting each current cone with each closed side and the equality plane. Lemma~\ref{rays} again permits filtering. For any actual row follow its relaxed signs. In the resulting cone the sum of all retained rays has exactly the original signs, by generation and nonnegativity in the chosen orientations. The empty sum represents zero. Conversely every stored cone is determined by the signs of this sum, since equality there forces equality on all its generators for each imposed weak constraint. The procedure yields $4{,}772$ sorted orders.
+
+A representative suffices for each realized comparison. For each observer form the sets of competitors giving a weak or strict gain on some represented order at the leaf. Intersect the three weak sets with the union of the strict sets, requiring emptiness for each listed allocation. Check expected margins on the union of the orders' generators. This gives a second exact test using the same geometry but a different subdivision.
+
+\paragraph{Reproducing the computation.}
+From the supplement's \texttt{reproducibility} directory, after checking the package manifest, run the following in a shell with pipeline error checking.
+\begin{verbatim}
+c++ -O3 -std=c++20 cones.cpp -o check
+gzip -dc forest.bin.gz | ./check
+python3 -B -I -S replay.py forest.bin.gz
+\end{verbatim}
+The first two commands suffice for the direct verification. The last runs the alternative check, including coverage of all $14{,}400$ normalized triples. Both use integer arithmetic. The optional Lean replay checks the proof of the conditional implication with the standard kernel and Lean4Lean. Its five audited declarations and the separate statement check depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\clearpage
+\paragraph{Availability.}
+The supplement contains the certificate, both verifiers, hashes, commands, expected results and the conditional Lean sources. No search program or optimizer is needed for verification.
+
+\paragraph{Contributions and AI use.}
+Lemmarc is the issuing research initiative. Its human maintainer selected the problem, directed and coordinated the research, set verification requirements and oversees governance and release decisions. OpenAI Codex systems conducted mathematical exploration, generated and refined proofs, and prepared the manuscript. Their work included certificate construction, implementation of both verifiers, computational checks and conditional formalization. Separate AI reviewers independently examined the arguments and implementation. There has been no external human peer review.
+
+\begingroup
+\small\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}

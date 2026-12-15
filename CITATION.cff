@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Cite the individual Lemmarc preprint you use. Each paper directory includes its own CITATION.cff. For the shared software use this record. See LICENSING.md for exclusions."
+title: "Randomized fair division of indivisible goods"
+authors:
+  - name: "Lemmarc"
+type: software
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/lemmarc/fair-division"
+keywords:
+  - fair division
+  - indivisible goods
+  - randomized allocation
+  - envy-freeness
+  - reproducible research
+references:
+  - type: unpublished
+    license: CC-BY-4.0
+    title: "Fair and efficient lotteries for three agents and five indivisible goods"
+    version: "1.0.0"
+    authors:
+      - name: "Lemmarc"
+  - type: unpublished
+    license: CC-BY-4.0
+    title: "Zero entries and empty bundles in fair lotteries with one surplus good"
+    version: "1.0.0"
+    authors:
+      - name: "Lemmarc"

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the preprint by its title, Lemmarc and version. See LICENSING.md for scope and exclusions."
+title: "Zero entries and empty bundles in fair lotteries with one surplus good — reproducibility materials"
+authors:
+  - name: "Lemmarc"
+type: software
+license: Apache-2.0
+version: "1.0.0"
+preferred-citation:
+  type: unpublished
+  license: CC-BY-4.0
+  title: "Zero entries and empty bundles in fair lotteries with one surplus good"
+  version: "1.0.0"
+  authors:
+    - name: "Lemmarc"

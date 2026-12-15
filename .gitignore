@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.lake/
+.venv/
+build/
+*.aux
+*.blg
+*.bbl
+*.log
+*.out
+/PAPER-I/reproducibility/check
