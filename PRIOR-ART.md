@@ -1,6 +1,6 @@
-# Prior work and scope
+# Prior work and attribution
 
-The manuscripts give the complete references and identify the editions used for theorem numbers. This comparison does not establish historical priority.
+The manuscripts give the complete references and identify the editions used for theorem numbers.
 
 ## Fair lotteries
 
@@ -19,3 +19,7 @@ The manuscripts give the complete references and identify the editions used for 
 The repeated-agent inequality in Paper II follows from [Murota, (3.26) and Theorem 3.2, (3.6)](https://arxiv.org/pdf/2212.03598v1). The proof uses labeled copies and zero-weight dummy goods. The subsequent balanced summation and allocation argument establish the prescribed joint law. The cost program uses a standard [extreme-point bound for moments](https://arxiv.org/pdf/1204.0249v1).
 
 [Paper I bibliography](PAPER-I/manuscript/references.bib) · [Paper II bibliography](PAPER-II/manuscript/references.bib)
+
+## Scope of the comparison
+
+This account identifies related results and their bearing on the claims. It does not establish historical priority.

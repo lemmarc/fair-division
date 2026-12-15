@@ -1,5 +1,11 @@
 # Verification and evidence
 
+## Scope
+
+Paper I combines an exact computational certificate with a conditional Lean result. Paper II gives analytical proofs and optional example checks.
+
+External human peer review has not yet occurred.
+
 ## Paper I
 
 [Direct checker](PAPER-I/reproducibility/cones.cpp) · [Independent reconstruction](PAPER-I/reproducibility/replay.py) · [Certificate](PAPER-I/reproducibility/forest.bin.gz)
@@ -25,4 +31,4 @@ The optional [Lean result](PAPER-I/reproducibility/formal/Leaf.lean) assumes sco
 
 Of 1,024 complete allocations of the four-agent example, 196 satisfy EF1 and 138 are integrally Pareto optimal. Each of the 27 satisfying both admits a welfare-improving bundle permutation. The two equal-probability tickets pass the expected comparisons. The [generator](PAPER-II/reproducibility/examples.py) evaluates specific instances. The proof for arbitrary populations is in the manuscript.
 
-These are computational and internal AI-assisted checks. External human peer review has not yet occurred.
+These are computational and internal AI-assisted checks.
